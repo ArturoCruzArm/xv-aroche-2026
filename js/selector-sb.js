@@ -320,8 +320,7 @@
 
     document.addEventListener('DOMContentLoaded', function() {
         sbLoad();
-        setInterval(function() {
-            if (!document.hidden) sbReloadFromDB();
-        }, 30000);
+        // Disk IO: sin sondeo cada 30 s (Realtime ya avisa); refresca al volver a la pestana
+        document.addEventListener("visibilitychange", function() { if (!document.hidden) sbReloadFromDB(); });
     });
 })();
